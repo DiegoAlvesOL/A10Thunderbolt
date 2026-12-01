@@ -18,8 +18,8 @@ public class ScrollingBackground : MonoBehaviour
     {
         float distanceThisFrame = scrollSpeed * Time.deltaTime;
         
-        firstStrip.position += Vector3.down * distanceThisFrame;
-        secondStrip.position += Vector3.down * distanceThisFrame;
+        firstStrip.position = firstStrip.position + Vector3.down * distanceThisFrame;
+        secondStrip.position = secondStrip.position + Vector3.down * distanceThisFrame;
         
         RepositionIfOffScreen(firstStrip, secondStrip);
         RepositionIfOffScreen(secondStrip, firstStrip);
