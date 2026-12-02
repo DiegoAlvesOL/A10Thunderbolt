@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 876151134090581386}
   - component: {fileID: 5526036484519684114}
   - component: {fileID: 1874323213374630351}
+  - component: {fileID: 5818649138393353033}
   m_Layer: 0
   m_Name: EnemyDisc
   m_TagString: Enemy
@@ -192,3 +193,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 1
+--- !u!114 &5818649138393353033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330013954510033442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5856846ce67f24c468e672ec2c309952, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStraightMovement
+  descentSpeed: 5
