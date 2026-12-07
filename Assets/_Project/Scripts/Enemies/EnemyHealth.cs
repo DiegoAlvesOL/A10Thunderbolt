@@ -39,6 +39,7 @@ public class EnemyHealth : MonoBehaviour
     private void Die()
     {
         isAlreadyDestroyed = true;
+        Debug.Log($"{gameObject.name} was destroyed");
         Destroy(gameObject);
     }
     

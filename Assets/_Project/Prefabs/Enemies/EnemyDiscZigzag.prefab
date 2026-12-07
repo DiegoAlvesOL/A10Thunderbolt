@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 5005899919197543222}
   - component: {fileID: 8286682400795444961}
   - component: {fileID: 3393475840866943096}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: EnemyDiscZigzag
   m_TagString: Enemy
   m_Icon: {fileID: 0}
