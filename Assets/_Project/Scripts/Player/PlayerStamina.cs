@@ -36,6 +36,10 @@ public class PlayerStamina : MonoBehaviour
         {
             TakeDamage(enemyContactDamagePercent);
         }
+        else if (otherCollider.CompareTag("Pickup"))
+        {
+            CollectFuel(otherCollider);
+        }
     }
 
     /// <summary>
@@ -54,6 +58,23 @@ public class PlayerStamina : MonoBehaviour
     public void Heal(int healAmount)
     {
         SetStamina(CurrentStamina + healAmount);
+    }
+
+    /// <summary>
+    /// Função que trata da coleta do objeto que recupera a stamina.
+    /// IMPORTANTE: Esse item função não recuperar a energia ela chama a função Heal() que faz isso
+    /// </summary>
+    /// <param name="fuelCollider"></param>
+    private void CollectFuel(Collider2D fuelCollider)
+    {
+        FuelPickup fuelPickup = fuelCollider.GetComponent<FuelPickup>();
+
+        if (fuelPickup == null)
+        {
+            return;
+        }
+        Heal(fuelPickup.healPercent);
+        Destroy(fuelPickup.gameObject);
     }
 
     [ContextMenu("Testar dano")]
