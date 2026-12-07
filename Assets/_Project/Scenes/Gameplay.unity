@@ -16459,6 +16459,97 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4ac7721df049e4cb5ad3579d63a9fdf2, type: 3}
+--- !u!1 &1807580452
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1807580454}
+  - component: {fileID: 1807580453}
+  m_Layer: 0
+  m_Name: WaveManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1807580453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807580452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e63641d788e64d5e9024201c6aadd03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveManager
+  waves:
+  - durationInSeconds: 60
+    straightEnemyCount: 8
+    zigzagEnemyCount: 0
+    spawnIntervalInSeconds: 6
+    enemySpeed: 4
+    enemyFireIntervalInSeconds: 2
+    fuelPickupHorizontalPositions:
+    - -12
+  - durationInSeconds: 60
+    straightEnemyCount: 8
+    zigzagEnemyCount: 4
+    spawnIntervalInSeconds: 4.5
+    enemySpeed: 4.5
+    enemyFireIntervalInSeconds: 1.8
+    fuelPickupHorizontalPositions:
+    - 12
+    - -12
+  - durationInSeconds: 60
+    straightEnemyCount: 8
+    zigzagEnemyCount: 7
+    spawnIntervalInSeconds: 3.6
+    enemySpeed: 5
+    enemyFireIntervalInSeconds: 1.6
+    fuelPickupHorizontalPositions:
+    - -12
+    - 12
+  - durationInSeconds: 60
+    straightEnemyCount: 9
+    zigzagEnemyCount: 9
+    spawnIntervalInSeconds: 3
+    enemySpeed: 5.5
+    enemyFireIntervalInSeconds: 1.4
+    fuelPickupHorizontalPositions:
+    - 12
+    - -12
+    - 12
+  - durationInSeconds: 60
+    straightEnemyCount: 11
+    zigzagEnemyCount: 11
+    spawnIntervalInSeconds: 2.5
+    enemySpeed: 6
+    enemyFireIntervalInSeconds: 1.2
+    fuelPickupHorizontalPositions:
+    - -12
+    - 12
+    - -12
+--- !u!4 &1807580454
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807580452}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.41873, y: 12.95247, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1892769292
 GameObject:
   m_ObjectHideFlags: 0
@@ -31712,3 +31803,4 @@ SceneRoots:
   - {fileID: 1765647630}
   - {fileID: 231245003}
   - {fileID: 498745029}
+  - {fileID: 1807580454}
