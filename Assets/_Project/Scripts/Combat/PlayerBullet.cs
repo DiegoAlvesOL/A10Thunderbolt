@@ -2,6 +2,7 @@
 // Consumido por: prefab PlayerBullet, instanciado pelo PlayerShooter (F04-C02).
 // Camada: jogabilidade, combate.
 
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -10,10 +11,29 @@ public class PlayerBullet : MonoBehaviour
 {
 
     public float bulletSpeed = 20f;
+    public int damageAmount = 1;
     
     private Rigidbody2D bulletRigidbody;
     private SpriteRenderer bulletSpriteRenderer;
     private Camera mainCamera;
+
+    private void OnTriggerEnter2D(Collider2D otherCollider)
+    {
+        if (!otherCollider.CompareTag("Enemy"))
+        {
+            return;
+        }
+
+        EnemyHealth enemyHealth = otherCollider.GetComponent<EnemyHealth>();
+        if (enemyHealth != null)
+        {
+            enemyHealth.TakeDamage(damageAmount);
+        }
+        
+        Destroy(gameObject);
+    }
+    
+
 
     private void Awake()
     {
@@ -45,4 +65,6 @@ public class PlayerBullet : MonoBehaviour
 
         return bulletBottomY > screenTopY;
     }
+    
+    
 }
