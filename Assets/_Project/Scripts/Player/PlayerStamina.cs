@@ -17,6 +17,7 @@ public class PlayerStamina : MonoBehaviour
     public int enemyBulletDamagePercent = 25;
     public int enemyContactDamagePercent = 100;
 
+    public GameManager gameManager;
     
     public int CurrentStamina { get; private set; }
 
@@ -100,5 +101,10 @@ public class PlayerStamina : MonoBehaviour
 
         CurrentStamina = limitedStamina;
         Debug.Log($"Stamina do Jogador: {CurrentStamina}");
+
+        if (CurrentStamina == MinimumStamina)
+        {
+            gameManager.RegisterDefeat();
+        }
     }
 }
