@@ -1,12 +1,22 @@
-// Propósito: controla a vida do disco inimigo e o destrói quando a vida chega a zero.
-// Consumido por: PlayerBullet (chama TakeDamage na colisão, a partir do F05-C05) e pelo prefab EnemyDisc.
+// Propósito: controlar a vida do disco inimigo, destruí-lo quando a vida chega a zero e avisar o WaveManager.
+// Consumido por: PlayerBullet, WaveManager e os prefabs EnemyDisc e EnemyDiscZigzag.
 // Camada: gameplay, inimigos.
 
 using UnityEngine;
 
+/// <summary>
+/// Guarda a vida do disco inimigo.
+/// </summary>
 public class EnemyHealth : MonoBehaviour
 {
     public int maxHealth = 1;
+
+    /// <summary>
+    /// Quem criou o disco e conta os vivos. Preenchido pelo WaveManager no nascimento.
+    /// </summary>
+    [HideInInspector]
+    public WaveManager waveManager;
+
     private int currentHealth;
     private bool isAlreadyDestroyed;
 
@@ -14,7 +24,6 @@ public class EnemyHealth : MonoBehaviour
     {
         currentHealth = maxHealth;
     }
-
 
     /// <summary>
     /// Remove vida do disco e o destrói quando a vida chega a zero.
@@ -40,13 +49,18 @@ public class EnemyHealth : MonoBehaviour
     {
         isAlreadyDestroyed = true;
         Debug.Log($"{gameObject.name} was destroyed");
+
+        if (waveManager != null)
+        {
+            waveManager.RegisterEnemyDestroyed();
+        }
+
         Destroy(gameObject);
     }
-    
+
     [ContextMenu("Test: Take 1 Damage")]
     private void TakeOneDamageForTest()
     {
         TakeDamage(1);
     }
-    
 }

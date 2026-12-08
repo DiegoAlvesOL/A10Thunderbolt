@@ -12,6 +12,9 @@ public enum GameState
 }
 
 
+/// <summary>
+/// Função para controlar o estado da partida
+/// </summary>
 public class GameManager : MonoBehaviour
 {
 
@@ -26,6 +29,10 @@ public class GameManager : MonoBehaviour
         CurrentState = GameState.Playing;
     }
 
+    
+    /// <summary>
+    /// Encerra a partida com derrota.
+    /// </summary>
     public void RegisterDefeat()
     {
         if (CurrentState != GameState.Playing)
@@ -33,8 +40,30 @@ public class GameManager : MonoBehaviour
             return;
         }
         
-        CurrentState = GameState.Defeat;
-        Time.timeScale = FrozenTimeScale;
+        FinishGame(GameState.Defeat);
         Debug.Log("Derrota:  a stamina chegou a zero.");
+    }
+
+
+    public void CheckVictory(bool areAllWavesFinished, int aliveEnemyCount)
+    {
+        if (CurrentState != GameState.Playing)
+        {
+            return;
+        }
+
+        if (!areAllWavesFinished || aliveEnemyCount > 0)
+        {
+            return;
+        }
+
+        FinishGame(GameState.Victory);
+        Debug.Log("Vitória: todos os discos foram destruídos");
+    }
+
+    private void FinishGame(GameState finalState)
+    {
+        CurrentState = finalState;
+        Time.timeScale = FrozenTimeScale;
     }
 }
