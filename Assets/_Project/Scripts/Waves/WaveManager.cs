@@ -10,7 +10,13 @@ using UnityEngine;
 /// </summary>
 public class WaveManager : MonoBehaviour
 {
-
+    
+    public GameObject straightEnemyPrefab;
+    public GameObject zigzagEnemyPrefab;
+    public GameObject fuelPickupPrefab;
+    public int startingWaveNumber = 1;
+    public float safeCenterWidth = 6f;
+    
     public WaveDefinition[] waves = new WaveDefinition[]
     {
         new WaveDefinition
@@ -65,11 +71,48 @@ public class WaveManager : MonoBehaviour
         }
     };
     
+    private Camera mainCamera;
+    private int currentWaveIndex;
+    private float waveElapsedSeconds;
+    private float nextEnemySpawnTime;
+    private int remainingStraightEnemies;
+    private int remainingZigzagEnemies;
+    private int spawnedFuelPickupCount;
+    private bool areAllWavesFinished;
+
+    private void Awake()
+    {
+        mainCamera = Camera.main;
+    }
+    
+    
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
         LogTotalDuration();
+        int validWaveNumber = Mathf.Clamp(startingWaveNumber, 1, waves.Length);
+        StartWave(validWaveNumber - 1);
     }
+
+    private void Update()
+    {
+        if (areAllWavesFinished)
+        {
+            return;
+        }
+         WaveDefinition currentWave = waves[currentWaveIndex];
+         waveElapsedSeconds = waveElapsedSeconds + Time.deltaTime;
+         
+         SpawnEnemyWhenDue(currentWave);
+         SpawnFuelPickupWhenDue(currentWave);
+         if (waveElapsedSeconds >= currentWave.durationInSeconds)
+         {
+             AdvanceToNextWave();
+         }
+    }
+    
+    
 
     private void LogTotalDuration()
     {
@@ -82,4 +125,137 @@ public class WaveManager : MonoBehaviour
         Debug.Log($"Total duration of {waves.Length} waves: {totalDuration} seconds");
     }
 
+    private void StartWave(int waveIndex)
+    {
+        currentWaveIndex = waveIndex;
+        waveElapsedSeconds = 0f;
+        nextEnemySpawnTime = 0f;
+        remainingStraightEnemies = waves[waveIndex].straightEnemyCount;
+        remainingZigzagEnemies = waves[waveIndex].zigzagEnemyCount;
+        spawnedFuelPickupCount = 0;
+        
+        Debug.Log($"Wave {waveIndex + 1} started");
+    }
+
+    private void AdvanceToNextWave()
+    {
+        int nextWaveIndex = currentWaveIndex + 1;
+
+        if (nextWaveIndex >= waves.Length)
+        {
+            areAllWavesFinished = true;
+            Debug.Log("All waves finished");
+            return;
+        }
+        
+        StartWave(nextWaveIndex);
+    }
+
+    private void SpawnEnemyWhenDue(WaveDefinition currentWave)
+    {
+        int remainingEnemies = remainingStraightEnemies + remainingZigzagEnemies;
+
+        if (remainingEnemies == 0 || waveElapsedSeconds < nextEnemySpawnTime)
+        {
+            return;
+        }
+
+        int drawnNumber = Random.Range(0, remainingEnemies);
+
+        if (drawnNumber < remainingStraightEnemies)
+        {
+            SpawnStraightEnemy(currentWave);
+            remainingStraightEnemies = remainingStraightEnemies - 1;
+        }
+        else
+        {
+            SpawnZigzagEnemy(currentWave);
+            remainingZigzagEnemies = remainingZigzagEnemies - 1;
+        }
+
+        nextEnemySpawnTime = nextEnemySpawnTime + currentWave.spawnIntervalInSeconds;
+    }
+
+    private void SpawnStraightEnemy(WaveDefinition currentWave)
+    {
+
+        float noSwayDistance = 0f;
+        GameObject enemy = SpawnEnemy(straightEnemyPrefab, noSwayDistance, currentWave);
+        
+        enemy.GetComponent<EnemyStraightMovement>().descentSpeed = currentWave.enemySpeed;
+    }
+
+    private void SpawnZigzagEnemy(WaveDefinition currentWave)
+    {
+        float swayDistance = zigzagEnemyPrefab.GetComponent<EnemyZigzagMovement>().amplitude;
+        GameObject enemy = SpawnEnemy(zigzagEnemyPrefab, swayDistance, currentWave);
+
+        enemy.GetComponent<EnemyZigzagMovement>().descentSpeed = currentWave.enemySpeed;
+
+    }
+
+    private GameObject SpawnEnemy(GameObject enemyPrefab, float swayDistance, WaveDefinition currentWave)
+    {
+        Vector2 spawnPosition = new Vector2(
+            DrawEnemyHorizontalPosition(enemyPrefab, swayDistance),
+            CalculateSpawnHeight(enemyPrefab));
+
+        GameObject enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+        enemy.GetComponent<EnemyShooter>().fireInterval = currentWave.enemyFireIntervalInSeconds;
+
+        return enemy;
+    }
+
+    private float DrawEnemyHorizontalPosition(GameObject enemyPrefab, float swayDistance)
+    {
+        float enemyHalfWidth = enemyPrefab.GetComponent<SpriteRenderer>().sprite.bounds.extents.x;
+        float halfCameraWidth = mainCamera.orthographicSize * mainCamera.aspect;
+
+        float maximumDistance = halfCameraWidth - enemyHalfWidth;
+        float minimumDistance = safeCenterWidth / 2f + enemyHalfWidth + swayDistance;
+        minimumDistance = Mathf.Min(minimumDistance, maximumDistance);
+
+        float distanceFromCenter = Random.Range(minimumDistance, maximumDistance);
+
+        if (Random.value < 0.5f)
+        {
+            distanceFromCenter = -distanceFromCenter;
+        }
+
+        return mainCamera.transform.position.x + distanceFromCenter;
+    }
+
+
+    private void SpawnFuelPickupWhenDue(WaveDefinition currentWave)
+    {
+        int fuelPickupCount = currentWave.fuelPickupHorizontalPositions.Length;
+
+        if (spawnedFuelPickupCount >= fuelPickupCount)
+        {
+            return;
+        }
+
+        float fuelPickupInterval = currentWave.durationInSeconds / (fuelPickupCount + 1);
+        float nextFuelPickupTime = fuelPickupInterval * (spawnedFuelPickupCount + 1);
+
+        if (waveElapsedSeconds < nextFuelPickupTime)
+        {
+            return;
+        }
+
+        Vector2 spawnPosition = new Vector2(
+            currentWave.fuelPickupHorizontalPositions[spawnedFuelPickupCount],
+            CalculateSpawnHeight(fuelPickupPrefab));
+
+        Instantiate(fuelPickupPrefab, spawnPosition, Quaternion.identity);
+        spawnedFuelPickupCount = spawnedFuelPickupCount + 1;
+    }
+
+    private float CalculateSpawnHeight(GameObject prefab)
+    {
+        float prefabHalfHeight = prefab.GetComponent<SpriteRenderer>().sprite.bounds.extents.y;
+
+        return mainCamera.transform.position.y + mainCamera.orthographicSize + prefabHalfHeight;
+    }
+    
 }
