@@ -1,12 +1,11 @@
-// Propósito: guardar as definições das waves e informar a duração total.
-// Consumido por: objeto WaveManager, na cena Gameplay.
+// Propósito: controlar a sequência das waves, fazer nascer os discos e os G e contar os discos vivos.
+// Consumido por: objeto WaveManager, na cena Gameplay, e EnemyHealth.
 // Camada: gameplay, waves.
 
 using UnityEngine;
 
-
 /// <summary>
-/// Guarda as 5 waves do jogo, e posso editar no Inspector do Unity.
+/// Guarda as 5 waves do jogo, editáveis no Inspector, e as executa em sequência.
 /// </summary>
 public class WaveManager : MonoBehaviour
 {
@@ -14,9 +13,13 @@ public class WaveManager : MonoBehaviour
     public GameObject straightEnemyPrefab;
     public GameObject zigzagEnemyPrefab;
     public GameObject fuelPickupPrefab;
+    public GameManager gameManager;
+
+    /// <summary>
+    /// Número da wave em que a partida começa. Serve para testes, na entrega deve ser 1.
+    /// </summary>
     public int startingWaveNumber = 1;
     public float safeCenterWidth = 6f;
-    
     public WaveDefinition[] waves = new WaveDefinition[]
     {
         new WaveDefinition
@@ -70,7 +73,7 @@ public class WaveManager : MonoBehaviour
             fuelPickupHorizontalPositions = new float[] { -12f, 12f, -12f }
         }
     };
-    
+
     private Camera mainCamera;
     private int currentWaveIndex;
     private float waveElapsedSeconds;
@@ -79,15 +82,13 @@ public class WaveManager : MonoBehaviour
     private int remainingZigzagEnemies;
     private int spawnedFuelPickupCount;
     private bool areAllWavesFinished;
+    private int aliveEnemyCount;
 
     private void Awake()
     {
         mainCamera = Camera.main;
     }
-    
-    
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     private void Start()
     {
         LogTotalDuration();
@@ -97,22 +98,38 @@ public class WaveManager : MonoBehaviour
 
     private void Update()
     {
+        if (gameManager.CurrentState != GameState.Playing)
+        {
+            return;
+        }
+
         if (areAllWavesFinished)
         {
             return;
         }
-         WaveDefinition currentWave = waves[currentWaveIndex];
-         waveElapsedSeconds = waveElapsedSeconds + Time.deltaTime;
-         
-         SpawnEnemyWhenDue(currentWave);
-         SpawnFuelPickupWhenDue(currentWave);
-         if (waveElapsedSeconds >= currentWave.durationInSeconds)
-         {
-             AdvanceToNextWave();
-         }
+
+        WaveDefinition currentWave = waves[currentWaveIndex];
+        waveElapsedSeconds = waveElapsedSeconds + Time.deltaTime;
+
+        SpawnEnemyWhenDue(currentWave);
+        SpawnFuelPickupWhenDue(currentWave);
+
+        if (waveElapsedSeconds >= currentWave.durationInSeconds)
+        {
+            AdvanceToNextWave();
+        }
     }
-    
-    
+
+    /// <summary>
+    /// Dá baixa em um disco destruído e verifica a vitória.
+    /// </summary>
+    public void RegisterEnemyDestroyed()
+    {
+        aliveEnemyCount = aliveEnemyCount - 1;
+        Debug.Log($"Discos vivos: {aliveEnemyCount}");
+
+        gameManager.CheckVictory(areAllWavesFinished, aliveEnemyCount);
+    }
 
     private void LogTotalDuration()
     {
@@ -122,6 +139,7 @@ public class WaveManager : MonoBehaviour
         {
             totalDuration = totalDuration + waveDefinition.durationInSeconds;
         }
+
         Debug.Log($"Total duration of {waves.Length} waves: {totalDuration} seconds");
     }
 
@@ -133,7 +151,7 @@ public class WaveManager : MonoBehaviour
         remainingStraightEnemies = waves[waveIndex].straightEnemyCount;
         remainingZigzagEnemies = waves[waveIndex].zigzagEnemyCount;
         spawnedFuelPickupCount = 0;
-        
+
         Debug.Log($"Wave {waveIndex + 1} started");
     }
 
@@ -145,9 +163,10 @@ public class WaveManager : MonoBehaviour
         {
             areAllWavesFinished = true;
             Debug.Log("All waves finished");
+            gameManager.CheckVictory(areAllWavesFinished, aliveEnemyCount);
             return;
         }
-        
+
         StartWave(nextWaveIndex);
     }
 
@@ -178,10 +197,9 @@ public class WaveManager : MonoBehaviour
 
     private void SpawnStraightEnemy(WaveDefinition currentWave)
     {
-
         float noSwayDistance = 0f;
         GameObject enemy = SpawnEnemy(straightEnemyPrefab, noSwayDistance, currentWave);
-        
+
         enemy.GetComponent<EnemyStraightMovement>().descentSpeed = currentWave.enemySpeed;
     }
 
@@ -191,7 +209,6 @@ public class WaveManager : MonoBehaviour
         GameObject enemy = SpawnEnemy(zigzagEnemyPrefab, swayDistance, currentWave);
 
         enemy.GetComponent<EnemyZigzagMovement>().descentSpeed = currentWave.enemySpeed;
-
     }
 
     private GameObject SpawnEnemy(GameObject enemyPrefab, float swayDistance, WaveDefinition currentWave)
@@ -202,6 +219,8 @@ public class WaveManager : MonoBehaviour
 
         GameObject enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
         enemy.GetComponent<EnemyShooter>().fireInterval = currentWave.enemyFireIntervalInSeconds;
+        enemy.GetComponent<EnemyHealth>().waveManager = this;
+        aliveEnemyCount = aliveEnemyCount + 1;
 
         return enemy;
     }
@@ -224,7 +243,6 @@ public class WaveManager : MonoBehaviour
 
         return mainCamera.transform.position.x + distanceFromCenter;
     }
-
 
     private void SpawnFuelPickupWhenDue(WaveDefinition currentWave)
     {
@@ -257,5 +275,4 @@ public class WaveManager : MonoBehaviour
 
         return mainCamera.transform.position.y + mainCamera.orthographicSize + prefabHalfHeight;
     }
-    
 }
