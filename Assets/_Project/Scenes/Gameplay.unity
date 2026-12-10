@@ -16321,7 +16321,7 @@ MonoBehaviour:
   zigzagEnemyPrefab: {fileID: 330013954510033442, guid: 22c5692813ea147f391b72ed51bd7b92, type: 3}
   fuelPickupPrefab: {fileID: 1116470683502963673, guid: 8220ae17cd6134ce8b55eb7c7e19d2cc, type: 3}
   gameManager: {fileID: 498745028}
-  startingWaveNumber: 5
+  startingWaveNumber: 1
   safeCenterWidth: 6
   waves:
   - durationInSeconds: 60
