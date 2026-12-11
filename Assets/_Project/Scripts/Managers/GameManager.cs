@@ -1,9 +1,13 @@
-// Propósito: guardar o estado da partida e encerrar o jogo na derrota.
-// Consumido por: PlayerStamina e o GameObject GameManager, na cena Gameplay.
+// Propósito: guardar o estado da partida, contar os discos destruídos e mostrar a tela final.
+// Consumido por: PlayerStamina, WaveManager e o GameObject GameManager, na cena Gameplay.
 // Camada: regras do jogo.
 
+using TMPro;
 using UnityEngine;
 
+/// <summary>
+/// Situações possíveis de uma partida.
+/// </summary>
 public enum GameState
 {
     Playing,
@@ -11,25 +15,46 @@ public enum GameState
     Defeat
 }
 
-
 /// <summary>
-/// Função para controlar o estado da partida
+/// Controla o estado da partida.
 /// </summary>
 public class GameManager : MonoBehaviour
 {
-
     private const float NormalTimeScale = 1f;
     private const float FrozenTimeScale = 0f;
-    
+
+    [SerializeField] private GameObject victoryPanel;
+    [SerializeField] private GameObject defeatPanel;
+    [SerializeField] private TMP_Text victoryCountText;
+    [SerializeField] private TMP_Text defeatCountText;
+
+    private int destroyedEnemyCount;
+
+    /// <summary>
+    /// Estado atual da partida.
+    /// </summary>
     public GameState CurrentState { get; private set; }
 
     private void Awake()
     {
         Time.timeScale = NormalTimeScale;
         CurrentState = GameState.Playing;
+        destroyedEnemyCount = 0;
     }
 
-    
+    /// <summary>
+    /// Soma um disco destruído, apenas enquanto a partida está em andamento.
+    /// </summary>
+    public void RegisterEnemyDestroyed()
+    {
+        if (CurrentState != GameState.Playing)
+        {
+            return;
+        }
+
+        destroyedEnemyCount = destroyedEnemyCount + 1;
+    }
+
     /// <summary>
     /// Encerra a partida com derrota.
     /// </summary>
@@ -39,12 +64,17 @@ public class GameManager : MonoBehaviour
         {
             return;
         }
-        
+
         FinishGame(GameState.Defeat);
-        Debug.Log("Derrota:  a stamina chegou a zero.");
+        ShowEndScreen(defeatPanel, defeatCountText);
+        Debug.Log("Derrota: a stamina chegou a zero.");
     }
 
-
+    /// <summary>
+    /// Encerra a partida com vitória quando as waves acabaram e não há discos vivos.
+    /// </summary>
+    /// <param name="areAllWavesFinished">Indica se a última wave terminou.</param>
+    /// <param name="aliveEnemyCount">Quantidade de discos ainda vivos.</param>
     public void CheckVictory(bool areAllWavesFinished, int aliveEnemyCount)
     {
         if (CurrentState != GameState.Playing)
@@ -58,6 +88,7 @@ public class GameManager : MonoBehaviour
         }
 
         FinishGame(GameState.Victory);
+        ShowEndScreen(victoryPanel, victoryCountText);
         Debug.Log("Vitória: todos os discos foram destruídos");
     }
 
@@ -65,5 +96,11 @@ public class GameManager : MonoBehaviour
     {
         CurrentState = finalState;
         Time.timeScale = FrozenTimeScale;
+    }
+
+    private void ShowEndScreen(GameObject endPanel, TMP_Text countText)
+    {
+        countText.text = $"DISCS DESTROYED {destroyedEnemyCount}";
+        endPanel.SetActive(true);
     }
 }
