@@ -126,6 +126,7 @@ public class WaveManager : MonoBehaviour
     public void RegisterEnemyDestroyed()
     {
         aliveEnemyCount = aliveEnemyCount - 1;
+        gameManager.RegisterEnemyDestroyed();
         Debug.Log($"Discos vivos: {aliveEnemyCount}");
 
         gameManager.CheckVictory(areAllWavesFinished, aliveEnemyCount);
