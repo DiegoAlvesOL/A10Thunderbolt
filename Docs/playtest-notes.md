@@ -18,7 +18,7 @@ Result: PASS or FAIL. For each FAIL, write the bug number.
 | 1 | Menu | Play loads the Gameplay scene | PASS|
 | 2 | Menu | How to Play opens and Back closes it | PASS|
 | 3 | Menu | No text is cut off | PASS|
-| 4 | Menu | Quit writes a message to the Console | FAIL (bug 1)|
+| 4 | Menu | Quit writes a message to the Console | PASS|
 | 5 | Player | A moves left and D moves right | PASS|
 | 6 | Player | The plane stops at both screen edges without shaking | PASS|
 | 7 | Player | Auto fire works and bullets do not pile up in the Hierarchy | PASS|
@@ -47,8 +47,5 @@ Status: Open, Fixed or Won't fix.
 
 | # | Description | Steps to reproduce | Severity | Status |
 |---|---|---|---|---|
-| 1 | The QUIT button does nothing: no message appears in the Console and the game does not close | Open MainMenu, press Play, click QUIT, check the Console | Minor | Open |
-
+| 1 | The QUIT button did nothing in the first self-test: no message appeared in the Console | Open MainMenu, press Play, click QUIT, check the Console | Minor | Fixed |
 ## Observations
-
-Anything that felt strange, unfair or confusing, even if it is not a bug.
