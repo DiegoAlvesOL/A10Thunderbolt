@@ -9,19 +9,28 @@ using UnityEngine.SceneManagement;
 public class MainMenuController : MonoBehaviour
 {
     private const string GamePlaySceneName = "GamePlay";
-
-    /// <summary>
-    /// Carrega o jogo chamada pelo botão Play.
-    /// </summary>
+    
+    [SerializeField] private GameObject howToPlayPanel;
+    
     public void PlayGame()
     {
         SceneManager.LoadScene(GamePlaySceneName);
     }
-
+    
+    public void OpenHowToPlay()
+    {
+        howToPlayPanel.SetActive(true);
+    }
 
     /// <summary>
-    /// Fecha o jogo
+    /// Esconde o painel de instrução. Chamado pelo botão Back.
     /// </summary>
+    public void CloseHowToPlay()
+    {
+        howToPlayPanel.SetActive(false);
+    }
+    
+    
     public void QuitGame()
     {
         Debug.Log("Quit: O jogo seria fechado agora");
