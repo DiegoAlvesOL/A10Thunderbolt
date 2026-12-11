@@ -30,7 +30,6 @@ public class MainMenuController : MonoBehaviour
         howToPlayPanel.SetActive(false);
     }
     
-    
     public void QuitGame()
     {
         Debug.Log("Quit: O jogo seria fechado agora");
