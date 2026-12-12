@@ -16350,7 +16350,7 @@ MonoBehaviour:
   m_AssetsPPU: 16
   m_RefResolutionX: 480
   m_RefResolutionY: 800
-  m_CropFrame: 0
+  m_CropFrame: 3
   m_GridSnapping: 0
   m_FilterMode: 0
   m_UpscaleRT: 0
@@ -17314,7 +17314,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 519420031}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -18078,7 +18078,7 @@ MonoBehaviour:
   zigzagEnemyPrefab: {fileID: 330013954510033442, guid: 22c5692813ea147f391b72ed51bd7b92, type: 3}
   fuelPickupPrefab: {fileID: 1116470683502963673, guid: 8220ae17cd6134ce8b55eb7c7e19d2cc, type: 3}
   gameManager: {fileID: 498745028}
-  startingWaveNumber: 5
+  startingWaveNumber: 1
   safeCenterWidth: 6
   waves:
   - durationInSeconds: 60
