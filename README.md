@@ -14,10 +14,20 @@ Unity 6000.6.2f1
 | D | Move right |
 | Automatic | Fire |
 
-## Credits
+## Download (Windows)
 
-<!-- Filled in card F09-C04 -->
+[Download A-10 Thunderbolt v1.0.0 (Windows, zip)](https://drive.google.com/file/d/1kqQk8fgCWjWv4mh3XCjZTLq3ISzkDpJK/view?usp=sharing)
+
+1. If Google Drive shows a virus scan warning, click "Download anyway".
+2. Extract the whole zip. Do not run the game from inside the zip.
+3. Open `A-10 Thunderbolt.exe`.
+
+## Playtest
+
+Playtest sessions, tester feedback and the changes made from it are documented in [Docs/playtest-notes.md](Docs/playtest-notes.md).
 
 ### Author
+
 Name: Diego Alves de Oliveira
+
 Student ID: 78952
