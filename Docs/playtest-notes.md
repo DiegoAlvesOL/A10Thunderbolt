@@ -98,7 +98,7 @@ See Bug 2.
 | Tester | David (Laraine's son) |
 | Date | 11/12/2026 |
 | Duration | 4 minutes 37 seconds |
-| Setup | Played on the developer's Mac, in the Unity Editor, with only the How to Play screen as guidance [old or new text] |
+| Setup | Played on the developer's Mac, in the Unity Editor, with only the How to Play screen as guidance |
 | Media | `Docs/playtest-media/session2-david`: photo of David playing (hands and laptop screen only, taken with permission) |
 
 **What happened**
@@ -116,5 +116,3 @@ David suggested adding the word "Controls" as a heading before A and D, with a l
 **Change made**
 
 The How to Play text already follows this structure: a CONTROLS heading followed by the keys (see Bug 2).
-
-## Observations
